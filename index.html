@@ -1428,7 +1428,7 @@
 
       .repos-head {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 16px;
         margin-bottom: 24px;
@@ -1442,6 +1442,54 @@
         letter-spacing: -0.025em;
       }
 
+      .repos-controls {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .repos-search-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .repos-search-icon {
+        position: absolute;
+        left: 14px;
+        color: var(--muted);
+        pointer-events: none;
+        flex-shrink: 0;
+      }
+
+      .repos-search-input {
+        width: 248px;
+        height: 38px;
+        padding: 0 14px 0 38px;
+        border-radius: 999px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        color: var(--fg);
+        font-family: var(--font-sans);
+        font-size: 0.86rem;
+        transition: border-color 180ms ease, background-color 260ms var(--ease-out);
+      }
+
+      .repos-search-input::placeholder {
+        color: var(--muted);
+      }
+
+      .repos-search-input:hover {
+        border-color: var(--accent);
+      }
+
+      .repos-search-input:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 2px;
+        border-color: var(--fg);
+      }
+
       .repos-all-link {
         font-size: 0.875rem;
         font-weight: 500;
@@ -1449,11 +1497,43 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
+        white-space: nowrap;
         transition: color 160ms ease;
       }
 
       .repos-all-link:hover {
         color: var(--fg);
+      }
+
+      .repos-empty {
+        grid-column: 1 / -1;
+        padding: 28px 24px;
+        border-radius: 1.25rem;
+        background: var(--card);
+        border: 1px dashed var(--line);
+        color: var(--fg-secondary);
+        font-size: 0.92rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .repos-clear-btn {
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--fg);
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: border-color 160ms ease, background-color 160ms ease;
+      }
+
+      .repos-clear-btn:hover {
+        border-color: var(--accent);
       }
 
       .repos-grid {
@@ -2327,6 +2407,19 @@
           order: 2;
         }
 
+        .repos-controls {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .repos-search-wrap {
+          width: 100%;
+        }
+
+        .repos-search-input {
+          width: 100%;
+        }
+
         .repos-grid {
           grid-template-columns: 1fr;
         }
@@ -2877,16 +2970,44 @@
           <div class="repos-block" aria-labelledby="more-repos-heading">
             <div class="repos-head">
               <h3 class="repos-heading" id="more-repos-heading">More Repositories</h3>
-              <a
-                href="https://github.com/tanmaydatta-15?tab=repositories"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="repos-all-link"
-                id="repos-all-link"
-              >
-                <span>Browse all on GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+              <div class="repos-controls">
+                <div class="repos-search-wrap">
+                  <svg
+                    class="repos-search-icon"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input
+                    type="search"
+                    id="repos-search"
+                    class="repos-search-input"
+                    placeholder="Filter by name or language..."
+                    aria-label="Filter repositories by name or language"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </div>
+                <a
+                  href="https://github.com/tanmaydatta-15?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="repos-all-link"
+                  id="repos-all-link"
+                >
+                  <span>Browse all on GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
             <div class="repos-grid" id="repos-grid" aria-live="polite"></div>
           </div>
@@ -3139,6 +3260,21 @@
             </span>
           </a>
 
+          <a
+            href="https://www.instagram.com/tanmay.sudo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill footer-btn-outline"
+            id="footer-instagram-link"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
           <button type="button" class="btn-pill footer-btn-outline" id="copy-email-btn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -3223,6 +3359,7 @@
           name: 'Tanmay',
           githubUsername: 'tanmaydatta-15',
           githubUrl: 'https://github.com/tanmaydatta-15',
+          instagramUrl: 'https://www.instagram.com/tanmay.sudo/',
           contactEmail: 'contact@example.com',
           profileImage: './assets/avatar.jpg',
           fdroidRepoUrl: 'https://tanmaydatta-15.github.io/Tanmay/fdroid/repo',
@@ -3637,6 +3774,8 @@
            GitHub Repositories Live Grid
         ---------------------------------------- */
         const reposGrid = document.getElementById('repos-grid');
+        const reposSearch = document.getElementById('repos-search');
+        let allRepos = FALLBACK_REPOS;
 
         function formatUpdated(iso) {
           if (!iso) return '';
@@ -3645,10 +3784,38 @@
           return new Intl.DateTimeFormat(undefined, { month: 'short', year: 'numeric' }).format(d);
         }
 
-        function renderRepos(repos) {
+        function renderRepos(repos, query) {
           if (!reposGrid) return;
           reposGrid.replaceChildren();
-          repos.slice(0, 6).forEach(function (repo) {
+          const trimmed = (query || '').trim();
+          const list = trimmed ? repos : repos.slice(0, 6);
+
+          if (!list.length) {
+            const empty = document.createElement('div');
+            empty.className = 'repos-empty';
+
+            const msg = document.createElement('span');
+            msg.textContent = 'No repositories match "' + trimmed + '".';
+
+            const clearBtn = document.createElement('button');
+            clearBtn.type = 'button';
+            clearBtn.className = 'repos-clear-btn';
+            clearBtn.textContent = 'Clear filter';
+            clearBtn.addEventListener('click', function () {
+              if (reposSearch) {
+                reposSearch.value = '';
+                reposSearch.focus();
+              }
+              applyRepoFilter();
+            });
+
+            empty.appendChild(msg);
+            empty.appendChild(clearBtn);
+            reposGrid.appendChild(empty);
+            return;
+          }
+
+          list.forEach(function (repo) {
             const card = document.createElement('a');
             card.className = 'repo-card';
             card.href = repo.html_url || activeConfig.githubUrl;
@@ -3705,12 +3872,31 @@
           });
         }
 
+        function applyRepoFilter() {
+          const query = reposSearch ? reposSearch.value : '';
+          const q = query.trim().toLowerCase();
+          if (!q) {
+            renderRepos(allRepos, '');
+            return;
+          }
+          const filtered = allRepos.filter(function (repo) {
+            const name = (repo.name || '').toLowerCase();
+            const lang = (repo.language || '').toLowerCase();
+            return name.includes(q) || lang.includes(q);
+          });
+          renderRepos(filtered, query);
+        }
+
+        if (reposSearch) {
+          reposSearch.addEventListener('input', applyRepoFilter);
+        }
+
         function loadRepos(username, includeForks) {
-          renderRepos(FALLBACK_REPOS);
+          applyRepoFilter();
           const url =
             'https://api.github.com/users/' +
             encodeURIComponent(username) +
-            '/repos?sort=updated&per_page=6';
+            '/repos?sort=updated&per_page=100';
           fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
             .then(function (r) {
               return r.ok ? r.json() : null;
@@ -3718,7 +3904,10 @@
             .then(function (data) {
               if (!Array.isArray(data) || !data.length) return;
               const filtered = includeForks ? data : data.filter(function (repo) { return !repo.fork; });
-              if (filtered.length) renderRepos(filtered);
+              if (filtered.length) {
+                allRepos = filtered;
+                applyRepoFilter();
+              }
             })
             .catch(function () {});
         }
@@ -3896,6 +4085,17 @@
 
           const footerGh = document.getElementById('footer-github-link');
           if (footerGh) footerGh.href = profileUrl;
+
+          const footerIg = document.getElementById('footer-instagram-link');
+          if (footerIg) {
+            const rawIg = typeof activeConfig.instagramUrl === 'string' ? activeConfig.instagramUrl.trim() : '';
+            if (rawIg && /^https?:\/\//i.test(rawIg)) {
+              footerIg.href = rawIg;
+              footerIg.hidden = false;
+            } else {
+              footerIg.hidden = true;
+            }
+          }
 
           const allReposLink = document.getElementById('repos-all-link');
           if (allReposLink) allReposLink.href = profileUrl + '?tab=repositories';
