@@ -17,14 +17,39 @@
     "now": [
       { "label": "Building", "value": "OneCraft (Media3, Compose, Rust)" },
       { "label": "Also shipping", "value": "Zerovoice open-source voice typing" },
-      { "label": "Distribution", "value": "GitHub Releases & upcoming F-Droid" },
       { "label": "Philosophy", "value": "Offline-first, open source, calm UI" }
     ]
   },
-  "fdroidRepoUrl": "https://tanmaydatta-15.github.io/Tanmay/fdroid/repo",
-  "fdroidReady": false,
-  "fdroidStatusNote": "The F-Droid repository is being prepared. You can grab source code and releases directly from GitHub in the meantime.",
   "includeForks": false,
+  "posts": [
+    {
+      "slug": "onecraft-rust-pdf-studio",
+      "title": "Building an Offline-First PDF Studio with Rust and Compose",
+      "date": "Dec 2026",
+      "readTime": "4 min read",
+      "tag": "Android · Rust",
+      "summary": "How OneCraft keeps PDF merging, splitting, and exporting fast on-device using a thin Rust boundary and calm Material 3 state flow.",
+      "file": "./posts/onecraft-rust-pdf-studio.md"
+    },
+    {
+      "slug": "zerovoice-low-latency-dictation",
+      "title": "Designing Zerovoice for Fast, Low-Clutter Dictation",
+      "date": "Nov 2026",
+      "readTime": "3 min read",
+      "tag": "Kotlin · Voice",
+      "summary": "Practical notes on instant capture states, clean audio-focus interruption handling, and keeping open-source voice input lightweight.",
+      "file": "./posts/zerovoice-low-latency-dictation.md"
+    },
+    {
+      "slug": "zero-build-github-pages",
+      "title": "Why This Portfolio Ships Zero Build Dependencies",
+      "date": "Oct 2026",
+      "readTime": "3 min read",
+      "tag": "Web · Static",
+      "summary": "Structuring a personal site with plain HTML, CSS, vanilla JS, editable JSON config, and XSS-safe client-side Markdown rendering.",
+      "file": "./posts/zero-build-github-pages.md"
+    }
+  ],
   "snapshots": [
     {
       "title": "Green Tunnel",

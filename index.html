@@ -2941,9 +2941,114 @@
         margin: 0 0 12px;
       }
 
-      .readme-body ul {
+      .readme-body ul,
+      .readme-body ol {
         margin: 0 0 14px;
         padding-left: 20px;
+      }
+
+      /* Dedicated Markdown Blog Section */
+      .blog-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .blog-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 16px 28px;
+        align-items: center;
+        width: 100%;
+        padding: clamp(22px, 3vw, 28px);
+        border-radius: var(--radius-media);
+        background: var(--card);
+        border: 1px solid var(--line);
+        text-align: left;
+        transition: transform 220ms var(--ease-out), border-color 180ms ease, box-shadow 220ms var(--ease-out);
+      }
+
+      .blog-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+        box-shadow: 0 14px 32px -20px rgba(26, 24, 24, 0.22);
+      }
+
+      html[data-mode="dark"] .blog-card:hover {
+        box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.62);
+      }
+
+      .blog-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .blog-tag {
+        display: inline-flex;
+        align-items: center;
+        height: 24px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--fg-secondary);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .blog-title {
+        margin: 0;
+        font-size: clamp(1.18rem, 2.1vw, 1.42rem);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.22;
+        color: var(--fg);
+      }
+
+      .blog-summary {
+        margin: 8px 0 0;
+        max-width: 68ch;
+        font-size: 0.94rem;
+        line-height: 1.58;
+        color: var(--fg-secondary);
+      }
+
+      .blog-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 38px;
+        padding: 0 16px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--fg);
+        font-size: 0.84rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-out);
+      }
+
+      .blog-card:hover .blog-action {
+        background: var(--pill-solid-bg);
+        border-color: var(--pill-solid-bg);
+        color: var(--pill-solid-fg);
+        transform: translateX(2px);
+      }
+
+      @media (max-width: 720px) {
+        .blog-card {
+          grid-template-columns: 1fr;
+          align-items: flex-start;
+        }
       }
 
       .readme-body blockquote {
@@ -3170,9 +3275,9 @@
             <li><a class="nav-link is-active" href="#home">Home</a></li>
             <li><a class="nav-link" href="#about">About</a></li>
             <li><a class="nav-link" href="#projects">Projects</a></li>
+            <li><a class="nav-link" href="#blog">Blog</a></li>
             <li><a class="nav-link" href="#snapshots">Snapshots</a></li>
             <li><a class="nav-link" href="#journey">Journey</a></li>
-            <li><a class="nav-link" href="#fdroid">F-Droid</a></li>
             <li><a class="nav-link" href="#faq">FAQ</a></li>
             <li><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
@@ -3239,9 +3344,9 @@
           <li><a class="mobile-nav-link" href="#home"><span class="mobile-nav-num">01</span>Home</a></li>
           <li><a class="mobile-nav-link" href="#about"><span class="mobile-nav-num">02</span>About</a></li>
           <li><a class="mobile-nav-link" href="#projects"><span class="mobile-nav-num">03</span>Projects</a></li>
-          <li><a class="mobile-nav-link" href="#snapshots"><span class="mobile-nav-num">04</span>Snapshots</a></li>
-          <li><a class="mobile-nav-link" href="#journey"><span class="mobile-nav-num">05</span>Journey</a></li>
-          <li><a class="mobile-nav-link" href="#fdroid"><span class="mobile-nav-num">06</span>F-Droid</a></li>
+          <li><a class="mobile-nav-link" href="#blog"><span class="mobile-nav-num">04</span>Blog</a></li>
+          <li><a class="mobile-nav-link" href="#snapshots"><span class="mobile-nav-num">05</span>Snapshots</a></li>
+          <li><a class="mobile-nav-link" href="#journey"><span class="mobile-nav-num">06</span>Journey</a></li>
           <li><a class="mobile-nav-link" href="#faq"><span class="mobile-nav-num">07</span>FAQ</a></li>
           <li><a class="mobile-nav-link" href="#contact"><span class="mobile-nav-num">08</span>Contact</a></li>
         </ul>
@@ -3631,98 +3736,6 @@
                 </div>
               </div>
             </article>
-
-            <!-- Project 03: Web Player -->
-            <article class="project-card">
-              <div class="project-copy">
-                <div class="project-meta-row">
-                  <span class="project-index">03</span>
-                  <span>/</span>
-                  <span>Web Experiment</span>
-                </div>
-                <h3 class="project-title">Web Player</h3>
-                <p class="project-summary">
-                  Zero-dependency browser audio deck with offline Web Audio synthesizer demos and drag-or-pick local audio file playback.
-                </p>
-                <div class="chip-row" aria-label="Technologies used">
-                  <span class="chip">HTML</span>
-                  <span class="chip">CSS</span>
-                  <span class="chip">Web Audio</span>
-                  <span class="chip">Vanilla JS</span>
-                </div>
-                <div class="project-links">
-                  <a href="./player/" class="btn-pill btn-solid">
-                    <span>Open Web Player</span>
-                    <span class="btn-arrow-badge" aria-hidden="true">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="8 7 17 7 17 16"></polyline>
-                      </svg>
-                    </span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="project-visual">
-                <div class="project-stage" aria-label="Web Player demo track previews">
-                  <div class="player-tiles">
-                    <a href="./player/" class="track-tile tile-stone" aria-label="Open Warm Stone in Web Player">
-                      <div class="tile-top">
-                        <span>01</span>
-                        <span>0:48</span>
-                      </div>
-                      <div class="tile-wave" aria-hidden="true">
-                        <span style="height: 14px;"></span>
-                        <span style="height: 28px;"></span>
-                        <span style="height: 38px;"></span>
-                        <span style="height: 22px;"></span>
-                        <span style="height: 16px;"></span>
-                      </div>
-                      <div>
-                        <div class="tile-title">Warm Stone</div>
-                        <div class="tile-sub">Ambient Synth</div>
-                      </div>
-                    </a>
-
-                    <a href="./player/" class="track-tile tile-pine" aria-label="Open Quiet Pine in Web Player">
-                      <div class="tile-top">
-                        <span>02</span>
-                        <span>0:54</span>
-                      </div>
-                      <div class="tile-wave" aria-hidden="true">
-                        <span style="height: 20px;"></span>
-                        <span style="height: 12px;"></span>
-                        <span style="height: 34px;"></span>
-                        <span style="height: 40px;"></span>
-                        <span style="height: 18px;"></span>
-                      </div>
-                      <div>
-                        <div class="tile-title">Quiet Pine</div>
-                        <div class="tile-sub">Synth Loop</div>
-                      </div>
-                    </a>
-
-                    <a href="./player/" class="track-tile tile-dusk" aria-label="Open Dusk Tape in Web Player">
-                      <div class="tile-top">
-                        <span>03</span>
-                        <span>1:00</span>
-                      </div>
-                      <div class="tile-wave" aria-hidden="true">
-                        <span style="height: 16px;"></span>
-                        <span style="height: 34px;"></span>
-                        <span style="height: 24px;"></span>
-                        <span style="height: 38px;"></span>
-                        <span style="height: 14px;"></span>
-                      </div>
-                      <div>
-                        <div class="tile-title">Dusk Tape</div>
-                        <div class="tile-sub">Evening Study</div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
           </div>
 
           <!-- Compact Live GitHub Repositories Grid -->
@@ -3780,6 +3793,23 @@
             <div class="repos-summary" id="repos-summary" aria-label="Repository summary"></div>
             <div class="repos-grid" id="repos-grid" aria-live="polite"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- Technical Markdown Blog -->
+      <section class="section-block" id="blog" aria-labelledby="blog-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Writing</p>
+              <h2 class="section-title" id="blog-heading">Notes &amp; technical posts.</h2>
+              <p class="section-desc">
+                Short Markdown write-ups on offline-first Android builds, Rust modules, and simple web tooling. Click any post to open the reader view.
+              </p>
+            </div>
+          </div>
+
+          <div class="blog-list" id="blog-list" aria-live="polite"></div>
         </div>
       </section>
 
@@ -3881,49 +3911,6 @@
         </div>
       </section>
 
-      <!-- F-Droid Repository -->
-      <section class="section-block" id="fdroid" aria-labelledby="fdroid-heading">
-        <div class="container">
-          <div class="fdroid-panel">
-            <p class="eyebrow">Android Distribution</p>
-            <h2 class="section-title" id="fdroid-heading">F-Droid Repository</h2>
-            <p class="section-desc">
-              Add the repository URL below to F-Droid or Neo Store to receive clean, open-source APK updates once published.
-            </p>
-
-            <div class="fdroid-steps">
-              <div class="fdroid-step">
-                <span class="fdroid-step-num">01</span>
-                <h3>Copy the repo URL</h3>
-                <p>Use the button below to copy the exact F-Droid repository address to your clipboard.</p>
-              </div>
-              <div class="fdroid-step">
-                <span class="fdroid-step-num">02</span>
-                <h3>Add to your client</h3>
-                <p>Open F-Droid or Neo Store, go to Settings → Repositories, and add a new repository.</p>
-              </div>
-              <div class="fdroid-step">
-                <span class="fdroid-step-num">03</span>
-                <h3>Sync and install</h3>
-                <p>Refresh your repository index to browse releases and stay updated automatically.</p>
-              </div>
-            </div>
-
-            <div class="copy-box">
-              <code class="copy-url" id="fdroid-repo-url">https://tanmaydatta-15.github.io/Tanmay/fdroid/repo</code>
-              <button type="button" class="copy-btn" id="copy-fdroid-btn">Copy URL</button>
-            </div>
-
-            <div class="fdroid-note" id="fdroid-status-note" role="status">
-              <span class="pulse-dot" style="background: var(--accent);" aria-hidden="true"></span>
-              <span id="fdroid-status-text">
-                The F-Droid repository is being prepared. You can grab source code and releases directly from GitHub in the meantime.
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- Visitor FAQ -->
       <section class="section-block" id="faq" aria-labelledby="faq-heading">
         <div class="container">
@@ -3961,7 +3948,7 @@
                 </span>
               </summary>
               <div class="faq-answer">
-                You can follow the <a href="https://github.com/tanmaydatta-15/OneCraft-" target="_blank" rel="noopener noreferrer">OneCraft GitHub repository</a> for builds and source instructions. Once the F-Droid repository goes live, adding the URL in the F-Droid section above will deliver updates automatically.
+                You can follow the <a href="https://github.com/tanmaydatta-15/OneCraft-" target="_blank" rel="noopener noreferrer">OneCraft GitHub repository</a> for builds, release APKs, and source instructions.
               </div>
             </details>
 
@@ -4071,11 +4058,10 @@
           <nav class="footer-links" aria-label="Footer navigation">
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
+            <a href="#blog">Blog</a>
             <a href="#snapshots">Snapshots</a>
             <a href="#journey">Journey</a>
-            <a href="#fdroid">F-Droid</a>
             <a href="#faq">FAQ</a>
-            <a href="./player/">Web Player</a>
           </nav>
         </div>
       </div>
@@ -4164,7 +4150,7 @@
             class="btn-pill btn-solid"
             id="repo-drawer-github"
           >
-            <span>Open on GitHub</span>
+            <span id="repo-drawer-github-label">Open on GitHub</span>
             <span class="btn-arrow-badge" aria-hidden="true">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -4268,15 +4254,42 @@
             now: [
               { label: 'Building', value: 'OneCraft (Media3, Compose, Rust)' },
               { label: 'Also shipping', value: 'Zerovoice open-source voice typing' },
-              { label: 'Distribution', value: 'GitHub Releases & upcoming F-Droid' },
               { label: 'Philosophy', value: 'Offline-first, open source, calm UI' },
             ],
           },
-          fdroidRepoUrl: 'https://tanmaydatta-15.github.io/Tanmay/fdroid/repo',
-          fdroidReady: false,
-          fdroidStatusNote:
-            'The F-Droid repository is being prepared. You can grab source code and releases directly from GitHub in the meantime.',
           includeForks: false,
+          posts: [
+            {
+              slug: 'onecraft-rust-pdf-studio',
+              title: 'Building an Offline-First PDF Studio with Rust and Compose',
+              date: 'Dec 2026',
+              readTime: '4 min read',
+              tag: 'Android · Rust',
+              summary:
+                'How OneCraft keeps PDF merging, splitting, and exporting fast on-device using a thin Rust boundary and calm Material 3 state flow.',
+              file: './posts/onecraft-rust-pdf-studio.md',
+            },
+            {
+              slug: 'zerovoice-low-latency-dictation',
+              title: 'Designing Zerovoice for Fast, Low-Clutter Dictation',
+              date: 'Nov 2026',
+              readTime: '3 min read',
+              tag: 'Kotlin · Voice',
+              summary:
+                'Practical notes on instant capture states, clean audio-focus interruption handling, and keeping open-source voice input lightweight.',
+              file: './posts/zerovoice-low-latency-dictation.md',
+            },
+            {
+              slug: 'zero-build-github-pages',
+              title: 'Why This Portfolio Ships Zero Build Dependencies',
+              date: 'Oct 2026',
+              readTime: '3 min read',
+              tag: 'Web · Static',
+              summary:
+                'Structuring a personal site with plain HTML, CSS, vanilla JS, editable JSON config, and XSS-safe client-side Markdown rendering.',
+              file: './posts/zero-build-github-pages.md',
+            },
+          ],
           snapshots: [
             {
               title: 'Green Tunnel',
@@ -5234,9 +5247,23 @@
             }
             const liMatch = trimmed.match(/^[-*+]\s+(.+)$/);
             if (liMatch) {
-              if (!activeList) activeList = document.createElement('ul');
+              if (!activeList || activeList.tagName !== 'UL') {
+                flushList();
+                activeList = document.createElement('ul');
+              }
               const li = document.createElement('li');
               appendInlineMarkdown(li, liMatch[1]);
+              activeList.appendChild(li);
+              return;
+            }
+            const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+            if (olMatch) {
+              if (!activeList || activeList.tagName !== 'OL') {
+                flushList();
+                activeList = document.createElement('ol');
+              }
+              const li = document.createElement('li');
+              appendInlineMarkdown(li, olMatch[1]);
               activeList.appendChild(li);
               return;
             }
@@ -5257,6 +5284,151 @@
           return container;
         }
 
+        const drawerGithubLabel = document.getElementById('repo-drawer-github-label');
+        const blogList = document.getElementById('blog-list');
+        const postCache = {};
+
+        function openPostDrawer(post) {
+          if (!drawerWrap || !post) return;
+          drawerLastFocused = document.activeElement;
+          if (drawerEyebrow) {
+            drawerEyebrow.textContent =
+              (post.tag ? post.tag + ' · ' : '') +
+              (post.date || 'Post') +
+              (post.readTime ? ' · ' + post.readTime : '');
+          }
+          if (drawerTitle) drawerTitle.textContent = post.title || 'Post';
+          if (drawerDesc) drawerDesc.textContent = post.summary || '';
+          if (drawerGithub) {
+            drawerGithub.href = post.file || '#blog';
+            drawerGithub.hidden = !post.file;
+          }
+          if (drawerGithubLabel) drawerGithubLabel.textContent = 'View raw .md';
+          if (drawerRelease) drawerRelease.hidden = true;
+
+          if (drawerStats) {
+            drawerStats.replaceChildren();
+            [post.tag, post.date, post.readTime].filter(Boolean).forEach(function (txt) {
+              const span = document.createElement('span');
+              span.className = 'chip';
+              span.textContent = txt;
+              drawerStats.appendChild(span);
+            });
+          }
+
+          drawerWrap.classList.add('is-open');
+          drawerWrap.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          if (drawerClose) drawerClose.focus();
+
+          if (!drawerBody) return;
+          const fileUrl = post.file || '';
+          if (postCache[fileUrl]) {
+            drawerBody.replaceChildren(renderMarkdownSafe(postCache[fileUrl]));
+            return;
+          }
+          if (!fileUrl) {
+            const emptyMsg = document.createElement('p');
+            emptyMsg.className = 'readme-status';
+            emptyMsg.textContent = 'No Markdown file configured for this post.';
+            drawerBody.replaceChildren(emptyMsg);
+            return;
+          }
+
+          const loading = document.createElement('p');
+          loading.className = 'readme-status';
+          loading.textContent = 'Loading post…';
+          drawerBody.replaceChildren(loading);
+
+          fetch(fileUrl, { cache: 'no-store' })
+            .then(function (r) {
+              return r.ok ? r.text() : null;
+            })
+            .then(function (md) {
+              if (!drawerWrap.classList.contains('is-open')) return;
+              if (!md) {
+                const msg = document.createElement('p');
+                msg.className = 'readme-status';
+                msg.textContent = 'Could not load this Markdown post right now.';
+                drawerBody.replaceChildren(msg);
+                return;
+              }
+              postCache[fileUrl] = md;
+              drawerBody.replaceChildren(renderMarkdownSafe(md));
+            })
+            .catch(function () {
+              if (!drawerWrap.classList.contains('is-open')) return;
+              const msg = document.createElement('p');
+              msg.className = 'readme-status';
+              msg.textContent = 'Post reader is unavailable offline.';
+              drawerBody.replaceChildren(msg);
+            });
+        }
+
+        function renderBlogPosts(posts) {
+          if (!blogList) return;
+          blogList.replaceChildren();
+          const items = Array.isArray(posts) ? posts : [];
+          if (!items.length) {
+            const empty = document.createElement('p');
+            empty.className = 'readme-status';
+            empty.textContent = 'No posts published yet. Add entries to posts in site-config.json.';
+            blogList.appendChild(empty);
+            return;
+          }
+
+          items.forEach(function (post) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'blog-card';
+            btn.setAttribute('aria-label', 'Read post: ' + (post.title || 'Post'));
+
+            const body = document.createElement('div');
+            const meta = document.createElement('div');
+            meta.className = 'blog-meta';
+            if (post.tag) {
+              const tag = document.createElement('span');
+              tag.className = 'blog-tag';
+              tag.textContent = post.tag;
+              meta.appendChild(tag);
+            }
+            if (post.date) {
+              const dateEl = document.createElement('span');
+              dateEl.textContent = post.date;
+              meta.appendChild(dateEl);
+            }
+            if (post.readTime) {
+              const rtEl = document.createElement('span');
+              rtEl.textContent = '· ' + post.readTime;
+              meta.appendChild(rtEl);
+            }
+
+            const title = document.createElement('h3');
+            title.className = 'blog-title';
+            title.textContent = post.title || 'Untitled Post';
+
+            const summary = document.createElement('p');
+            summary.className = 'blog-summary';
+            summary.textContent = post.summary || '';
+
+            body.appendChild(meta);
+            body.appendChild(title);
+            if (post.summary) body.appendChild(summary);
+
+            const action = document.createElement('span');
+            action.className = 'blog-action';
+            action.setAttribute('aria-hidden', 'true');
+            action.textContent = 'Read post →';
+
+            btn.appendChild(body);
+            btn.appendChild(action);
+            btn.addEventListener('click', function () {
+              openPostDrawer(post);
+            });
+            blogList.appendChild(btn);
+          });
+        }
+
         function openRepoDrawer(repo) {
           if (!drawerWrap || !repo) return;
           const username = activeConfig.githubUsername || 'tanmaydatta-15';
@@ -5267,7 +5439,11 @@
           if (drawerEyebrow) drawerEyebrow.textContent = fullName;
           if (drawerTitle) drawerTitle.textContent = repo.name || fullName;
           if (drawerDesc) drawerDesc.textContent = repo.description || 'Open-source repository on GitHub.';
-          if (drawerGithub) drawerGithub.href = htmlUrl;
+          if (drawerGithub) {
+            drawerGithub.href = htmlUrl;
+            drawerGithub.hidden = false;
+          }
+          if (drawerGithubLabel) drawerGithubLabel.textContent = 'Open on GitHub';
 
           if (drawerStats) {
             drawerStats.replaceChildren();
@@ -5591,8 +5767,6 @@
           activeConfig = Object.assign({}, DEFAULT_CONFIG, cfg || {});
           const username = activeConfig.githubUsername || 'tanmaydatta-15';
           const profileUrl = activeConfig.githubUrl || 'https://github.com/' + username;
-          const fdroidUrl =
-            activeConfig.fdroidRepoUrl || 'https://' + username + '.github.io/Tanmay/fdroid/repo';
           const contactEmail = activeConfig.contactEmail || 'contact@example.com';
 
           const brandEl = document.getElementById('header-brand-name');
@@ -5686,25 +5860,6 @@
           const allReposLink = document.getElementById('repos-all-link');
           if (allReposLink) allReposLink.href = profileUrl + '?tab=repositories';
 
-          const fdroidUrlEl = document.getElementById('fdroid-repo-url');
-          if (fdroidUrlEl) fdroidUrlEl.textContent = fdroidUrl;
-
-          const fdroidNote = document.getElementById('fdroid-status-note');
-          const fdroidNoteText = document.getElementById('fdroid-status-text');
-          if (fdroidNote) {
-            fdroidNote.hidden = activeConfig.fdroidReady === true;
-            if (fdroidNoteText && activeConfig.fdroidStatusNote) {
-              fdroidNoteText.textContent = activeConfig.fdroidStatusNote;
-            }
-          }
-
-          const copyFdroidBtn = document.getElementById('copy-fdroid-btn');
-          if (copyFdroidBtn) {
-            copyFdroidBtn.onclick = function () {
-              copyText(fdroidUrl, copyFdroidBtn, null, 'Copy URL');
-            };
-          }
-
           const copyEmailBtn = document.getElementById('copy-email-btn');
           const copyEmailLabel = document.getElementById('copy-email-label');
           if (copyEmailBtn) {
@@ -5712,6 +5867,12 @@
               copyText(contactEmail, copyEmailBtn, copyEmailLabel, 'Copy Contact Email');
             };
           }
+
+          renderBlogPosts(
+            Array.isArray(activeConfig.posts) && activeConfig.posts.length
+              ? activeConfig.posts
+              : DEFAULT_CONFIG.posts
+          );
 
           renderSnapshots(
             Array.isArray(activeConfig.snapshots) && activeConfig.snapshots.length
