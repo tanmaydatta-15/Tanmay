@@ -2559,9 +2559,575 @@
       }
 
       /* ----------------------------------------
+         Upgrades: About/Now, Releases, Sort,
+         README Drawer, QR Modal & Motion Polish
+      ---------------------------------------- */
+      .btn-pill[hidden],
+      .release-chip[hidden] {
+        display: none !important;
+      }
+
+      .hero-portrait {
+        transition: transform 280ms var(--ease-out), border-color 220ms ease, box-shadow 280ms var(--ease-out);
+      }
+
+      .hero-portrait:hover {
+        transform: scale(1.06);
+        border-color: var(--accent);
+        box-shadow: 0 14px 28px -12px rgba(26, 24, 24, 0.34);
+      }
+
+      .btn-pill {
+        box-shadow: 0 0 0 0 rgba(26, 24, 24, 0);
+      }
+
+      .btn-solid:hover {
+        box-shadow: 0 12px 26px -14px rgba(26, 24, 24, 0.45);
+      }
+
+      html[data-mode="dark"] .btn-solid:hover {
+        box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.72);
+      }
+
+      .project-card:hover {
+        border-color: var(--accent);
+      }
+
+      .timeline-item:hover {
+        opacity: 1;
+        border-color: var(--accent);
+        transform: translateX(4px);
+      }
+
+      /* About / Now Editorial Section */
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        gap: clamp(28px, 5vw, 64px);
+        align-items: start;
+      }
+
+      .about-copy p {
+        margin: 16px 0 0;
+        max-width: 58ch;
+        font-size: 1.03rem;
+        line-height: 1.68;
+        color: var(--fg-secondary);
+      }
+
+      .about-now-card {
+        border-radius: var(--radius-card);
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: clamp(22px, 3.2vw, 32px);
+        box-shadow: var(--card-shadow);
+        transition: border-color 220ms ease, transform 280ms var(--ease-out);
+      }
+
+      .about-now-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .about-now-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .about-now-title {
+        margin: 0;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .about-now-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 0;
+      }
+
+      .about-now-row {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 12px;
+        align-items: baseline;
+      }
+
+      .about-now-row dt {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      .about-now-row dd {
+        margin: 0;
+        font-size: 0.94rem;
+        font-weight: 500;
+        color: var(--fg);
+        line-height: 1.45;
+      }
+
+      /* Live Release Chip */
+      .release-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 24px;
+        padding: 0 10px;
+        margin-left: auto;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--live-green) 14%, transparent);
+        color: var(--live-green);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: none;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .release-chip::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--live-green);
+      }
+
+      /* Repositories Sort Select */
+      .repos-sort-select {
+        height: 38px;
+        padding: 0 32px 0 14px;
+        border-radius: 999px;
+        background-color: var(--card);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23857878' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 11px center;
+        border: 1px solid var(--line);
+        color: var(--fg);
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+        transition: border-color 180ms ease, background-color 260ms var(--ease-out);
+      }
+
+      .repos-sort-select:hover {
+        border-color: var(--accent);
+      }
+
+      .repos-sort-select:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 2px;
+        border-color: var(--fg);
+      }
+
+      /* Interactive Repo Cards */
+      .repo-card {
+        position: relative;
+      }
+
+      .repo-card:hover {
+        box-shadow: 0 14px 32px -20px rgba(26, 24, 24, 0.25);
+      }
+
+      html[data-mode="dark"] .repo-card:hover {
+        box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.65);
+      }
+
+      .repo-card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .repo-card-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--fg-secondary);
+        transition: color 160ms ease, transform 180ms var(--ease-out);
+      }
+
+      .repo-card-action:hover {
+        color: var(--fg);
+        transform: translateX(2px);
+      }
+
+      .repo-card-ext {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--muted);
+        transition: color 160ms ease;
+      }
+
+      .repo-card-ext:hover {
+        color: var(--fg);
+      }
+
+      /* README / Project Detail Preview Drawer */
+      .repo-drawer-wrap {
+        position: fixed;
+        inset: 0;
+        z-index: 145;
+        visibility: hidden;
+        pointer-events: none;
+        transition: visibility 260ms ease;
+      }
+
+      .repo-drawer-wrap.is-open {
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .repo-drawer-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 18, 18, 0.56);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        transition: opacity 240ms var(--ease-out);
+      }
+
+      .repo-drawer-wrap.is-open .repo-drawer-backdrop {
+        opacity: 1;
+      }
+
+      .repo-drawer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(640px, 100%);
+        background: var(--bg);
+        color: var(--fg);
+        border-left: 1px solid var(--line);
+        box-shadow: -24px 0 64px -20px rgba(0, 0, 0, 0.35);
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 320ms var(--ease-out);
+      }
+
+      .repo-drawer-wrap.is-open .repo-drawer {
+        transform: translateX(0);
+      }
+
+      .repo-drawer-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 24px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+      }
+
+      .repo-drawer-eyebrow {
+        margin: 0 0 6px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .repo-drawer-title {
+        margin: 0;
+        font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .repo-drawer-desc {
+        margin: 8px 0 0;
+        font-size: 0.92rem;
+        line-height: 1.5;
+        color: var(--fg-secondary);
+      }
+
+      .repo-drawer-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+      }
+
+      .repo-drawer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .repo-drawer-actions .btn-pill {
+        height: 40px;
+        padding: 0 16px;
+        font-size: 0.85rem;
+      }
+
+      .repo-drawer-actions .btn-solid {
+        padding-right: 8px;
+      }
+
+      .repo-drawer-actions .btn-arrow-badge {
+        width: 26px;
+        height: 26px;
+      }
+
+      .repo-drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px;
+      }
+
+      .readme-status {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .readme-body h1,
+      .readme-body h2,
+      .readme-body h3,
+      .readme-body h4 {
+        margin: 20px 0 10px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--fg);
+        line-height: 1.25;
+      }
+
+      .readme-body > :first-child {
+        margin-top: 0;
+      }
+
+      .readme-body h1 { font-size: 1.45rem; }
+      .readme-body h2 { font-size: 1.18rem; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+      .readme-body h3 { font-size: 1.02rem; }
+
+      .readme-body p,
+      .readme-body li {
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: var(--fg-secondary);
+      }
+
+      .readme-body p {
+        margin: 0 0 12px;
+      }
+
+      .readme-body ul {
+        margin: 0 0 14px;
+        padding-left: 20px;
+      }
+
+      .readme-body blockquote {
+        margin: 12px 0;
+        padding: 10px 14px;
+        border-left: 3px solid var(--accent);
+        background: var(--card);
+        border-radius: 0 10px 10px 0;
+        color: var(--fg-secondary);
+      }
+
+      .readme-body pre {
+        margin: 12px 0 16px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        line-height: 1.55;
+        color: var(--fg);
+      }
+
+      .readme-body code {
+        font-family: var(--font-mono);
+        font-size: 0.84em;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--fg);
+      }
+
+      .readme-body pre code {
+        padding: 0;
+        background: none;
+        font-size: inherit;
+      }
+
+      .readme-body a {
+        color: var(--fg);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .readme-body hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 18px 0;
+      }
+
+      /* Instagram QR Card Modal */
+      .qr-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 155;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(20, 18, 18, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 220ms ease, visibility 220ms ease;
+      }
+
+      .qr-modal.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .qr-dialog {
+        width: min(390px, 100%);
+        border-radius: 1.75rem;
+        background: var(--card);
+        color: var(--fg);
+        border: 1px solid var(--line);
+        padding: 24px;
+        box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.52);
+        transform: translateY(10px) scale(0.98);
+        transition: transform 280ms var(--ease-out);
+      }
+
+      .qr-modal.is-open .qr-dialog {
+        transform: translateY(0) scale(1);
+      }
+
+      .qr-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .qr-head h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .qr-head p {
+        margin: 2px 0 0;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .qr-frame {
+        border-radius: 1.25rem;
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        aspect-ratio: 4 / 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .qr-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .qr-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .qr-actions .btn-pill {
+        flex: 1;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 0.86rem;
+      }
+
+      /* Scroll-Reveal Story Progression */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 560ms var(--ease-out), transform 620ms var(--ease-out);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 980px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .about-now-row {
+          grid-template-columns: 1fr;
+          gap: 3px;
+        }
+
+        .repos-sort-select {
+          flex: 1;
+        }
+
+        .qr-actions {
+          flex-direction: column;
+        }
+      }
+
+      /* ----------------------------------------
          Reduced Motion
       ---------------------------------------- */
       @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
         html {
           scroll-behavior: auto;
         }
@@ -2602,6 +3168,7 @@
         <nav aria-label="Primary navigation">
           <ul class="nav-list" id="desktop-nav">
             <li><a class="nav-link is-active" href="#home">Home</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
             <li><a class="nav-link" href="#projects">Projects</a></li>
             <li><a class="nav-link" href="#snapshots">Snapshots</a></li>
             <li><a class="nav-link" href="#journey">Journey</a></li>
@@ -2670,12 +3237,13 @@
       <nav aria-label="Mobile sections">
         <ul class="mobile-nav-list">
           <li><a class="mobile-nav-link" href="#home"><span class="mobile-nav-num">01</span>Home</a></li>
-          <li><a class="mobile-nav-link" href="#projects"><span class="mobile-nav-num">02</span>Projects</a></li>
-          <li><a class="mobile-nav-link" href="#snapshots"><span class="mobile-nav-num">03</span>Snapshots</a></li>
-          <li><a class="mobile-nav-link" href="#journey"><span class="mobile-nav-num">04</span>Journey</a></li>
-          <li><a class="mobile-nav-link" href="#fdroid"><span class="mobile-nav-num">05</span>F-Droid</a></li>
-          <li><a class="mobile-nav-link" href="#faq"><span class="mobile-nav-num">06</span>FAQ</a></li>
-          <li><a class="mobile-nav-link" href="#contact"><span class="mobile-nav-num">07</span>Contact</a></li>
+          <li><a class="mobile-nav-link" href="#about"><span class="mobile-nav-num">02</span>About</a></li>
+          <li><a class="mobile-nav-link" href="#projects"><span class="mobile-nav-num">03</span>Projects</a></li>
+          <li><a class="mobile-nav-link" href="#snapshots"><span class="mobile-nav-num">04</span>Snapshots</a></li>
+          <li><a class="mobile-nav-link" href="#journey"><span class="mobile-nav-num">05</span>Journey</a></li>
+          <li><a class="mobile-nav-link" href="#fdroid"><span class="mobile-nav-num">06</span>F-Droid</a></li>
+          <li><a class="mobile-nav-link" href="#faq"><span class="mobile-nav-num">07</span>FAQ</a></li>
+          <li><a class="mobile-nav-link" href="#contact"><span class="mobile-nav-num">08</span>Contact</a></li>
         </ul>
       </nav>
 
@@ -2755,6 +3323,21 @@
             >
               GitHub Profile
             </a>
+
+            <a
+              href="https://www.instagram.com/tanmay.sudo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill btn-outline"
+              id="hero-instagram-link"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span id="hero-instagram-label">@tanmay.sudo</span>
+            </a>
           </div>
         </div>
 
@@ -2768,6 +3351,34 @@
               <span>Scroll to explore</span>
               <span aria-hidden="true">↓</span>
             </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Now -->
+      <section class="section-block" id="about" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-copy reveal">
+              <p class="eyebrow">About</p>
+              <h2 class="section-title" id="about-heading">Quiet software built for everyday use.</h2>
+              <div id="about-paragraphs">
+                <p>
+                  I am Tanmay — an independent developer focused on offline-first Android apps, native audio and document workflows, and minimal web tools.
+                </p>
+                <p>
+                  I prefer shipping focused, inspectable open-source software without bloat, trackers, or unnecessary accounts.
+                </p>
+              </div>
+            </div>
+
+            <aside class="about-now-card reveal" style="--reveal-delay: 90ms;" aria-label="What I am working on now">
+              <div class="about-now-head">
+                <h3 class="about-now-title">Now</h3>
+                <span class="pulse-dot" aria-hidden="true"></span>
+              </div>
+              <dl class="about-now-list" id="about-now-list"></dl>
+            </aside>
           </div>
         </div>
       </section>
@@ -2793,6 +3404,7 @@
                   <span class="project-index">01</span>
                   <span>/</span>
                   <span>Flagship App</span>
+                  <span class="release-chip" id="release-badge-onecraft" hidden></span>
                 </div>
                 <h3 class="project-title">OneCraft</h3>
                 <p class="project-summary">
@@ -2820,6 +3432,23 @@
                       </svg>
                     </span>
                   </a>
+                  <a
+                    href="https://github.com/tanmaydatta-15/OneCraft-/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-pill btn-outline"
+                    id="release-btn-onecraft"
+                    hidden
+                  >
+                    Download APK
+                  </a>
+                  <button
+                    type="button"
+                    class="btn-pill btn-outline"
+                    data-readme-repo="tanmaydatta-15/OneCraft-"
+                  >
+                    Preview README
+                  </button>
                 </div>
               </div>
 
@@ -2911,6 +3540,7 @@
                   <span class="project-index">02</span>
                   <span>/</span>
                   <span>Voice Input</span>
+                  <span class="release-chip" id="release-badge-zerovoice" hidden></span>
                 </div>
                 <h3 class="project-title">Zerovoice</h3>
                 <p class="project-summary">
@@ -2936,6 +3566,23 @@
                       </svg>
                     </span>
                   </a>
+                  <a
+                    href="https://github.com/tanmaydatta-15/Zerovoice/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-pill btn-outline"
+                    id="release-btn-zerovoice"
+                    hidden
+                  >
+                    Download APK
+                  </a>
+                  <button
+                    type="button"
+                    class="btn-pill btn-outline"
+                    data-readme-repo="tanmaydatta-15/Zerovoice"
+                  >
+                    Preview README
+                  </button>
                 </div>
               </div>
 
@@ -3109,6 +3756,15 @@
                     spellcheck="false"
                   />
                 </div>
+                <select
+                  id="repos-sort"
+                  class="repos-sort-select"
+                  aria-label="Sort repositories"
+                >
+                  <option value="updated">Sort: Updated</option>
+                  <option value="stars">Sort: Stars</option>
+                  <option value="forks">Sort: Forks</option>
+                </select>
                 <a
                   href="https://github.com/tanmaydatta-15?tab=repositories"
                   target="_blank"
@@ -3180,7 +3836,7 @@
             <div class="timeline-rail" id="timeline-rail">
               <div class="timeline-sticky-dot is-current" id="timeline-sticky-dot" aria-hidden="true"></div>
 
-              <article class="timeline-item is-active" data-year="2026" data-date="Dec 2026" data-current="true">
+              <article class="timeline-item is-active reveal" data-year="2026" data-date="Dec 2026" data-current="true">
                 <div class="timeline-item-meta">
                   <span>Dec 2026</span>
                   <span class="current-tag">Current</span>
@@ -3191,7 +3847,7 @@
                 </p>
               </article>
 
-              <article class="timeline-item" data-year="2026" data-date="Nov 2026" data-current="false">
+              <article class="timeline-item reveal" style="--reveal-delay: 60ms;" data-year="2026" data-date="Nov 2026" data-current="false">
                 <div class="timeline-item-meta">
                   <span>Nov 2026</span>
                 </div>
@@ -3201,7 +3857,7 @@
                 </p>
               </article>
 
-              <article class="timeline-item" data-year="2026" data-date="Oct 2026" data-current="false">
+              <article class="timeline-item reveal" style="--reveal-delay: 120ms;" data-year="2026" data-date="Oct 2026" data-current="false">
                 <div class="timeline-item-meta">
                   <span>Oct 2026</span>
                 </div>
@@ -3211,7 +3867,7 @@
                 </p>
               </article>
 
-              <article class="timeline-item" data-year="2025" data-date="2025" data-current="false">
+              <article class="timeline-item reveal" style="--reveal-delay: 180ms;" data-year="2025" data-date="2025" data-current="false">
                 <div class="timeline-item-meta">
                   <span>2025</span>
                 </div>
@@ -3388,6 +4044,19 @@
             <span>Instagram</span>
           </a>
 
+          <button type="button" class="btn-pill footer-btn-outline" id="open-qr-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <rect x="14" y="14" width="3" height="3"></rect>
+              <rect x="18" y="18" width="3" height="3"></rect>
+              <line x1="18" y1="14" x2="21" y2="14"></line>
+              <line x1="14" y1="18" x2="14" y2="21"></line>
+            </svg>
+            <span>Instagram QR</span>
+          </button>
+
           <button type="button" class="btn-pill footer-btn-outline" id="copy-email-btn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -3400,6 +4069,7 @@
         <div class="footer-bottom">
           <span class="tabular">© 2026 Tanmay</span>
           <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#snapshots">Snapshots</a>
             <a href="#journey">Journey</a>
@@ -3461,6 +4131,118 @@
       </div>
     </div>
 
+    <!-- README / Project Detail Preview Drawer -->
+    <div
+      class="repo-drawer-wrap"
+      id="repo-drawer-wrap"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="repo-drawer-title"
+      aria-hidden="true"
+    >
+      <div class="repo-drawer-backdrop" id="repo-drawer-backdrop"></div>
+      <aside class="repo-drawer">
+        <div class="repo-drawer-head">
+          <div style="min-width: 0;">
+            <p class="repo-drawer-eyebrow" id="repo-drawer-eyebrow">Repository Preview</p>
+            <h2 class="repo-drawer-title" id="repo-drawer-title">Repository</h2>
+            <p class="repo-drawer-desc" id="repo-drawer-desc"></p>
+          </div>
+          <button type="button" class="circle-btn" id="repo-drawer-close" aria-label="Close preview drawer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="repo-drawer-stats" id="repo-drawer-stats"></div>
+        <div class="repo-drawer-actions">
+          <a
+            href="https://github.com/tanmaydatta-15"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-solid"
+            id="repo-drawer-github"
+          >
+            <span>Open on GitHub</span>
+            <span class="btn-arrow-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="8 7 17 7 17 16"></polyline>
+              </svg>
+            </span>
+          </a>
+          <a
+            href="https://github.com/tanmaydatta-15"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-outline"
+            id="repo-drawer-release"
+            hidden
+          >
+            Download APK
+          </a>
+        </div>
+        <div class="repo-drawer-body" id="repo-drawer-body">
+          <p class="readme-status">Select a repository to preview its README.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Instagram QR Card Modal -->
+    <div
+      class="qr-modal"
+      id="qr-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qr-modal-title"
+      aria-hidden="true"
+    >
+      <div class="qr-dialog">
+        <div class="qr-head">
+          <div>
+            <h3 id="qr-modal-title">Instagram</h3>
+            <p id="qr-modal-handle">@tanmay.sudo</p>
+          </div>
+          <button type="button" class="circle-btn" id="qr-modal-close" aria-label="Close QR code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="qr-frame">
+          <img
+            src="./assets/instagram-qr.png"
+            alt="Scannable Instagram QR code for @tanmay.sudo"
+            class="qr-img"
+            id="qr-modal-img"
+            loading="lazy"
+          />
+        </div>
+        <div class="qr-actions">
+          <a
+            href="https://www.instagram.com/tanmay.sudo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-solid"
+            id="qr-modal-open"
+          >
+            <span>Open Profile</span>
+            <span class="btn-arrow-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="8 7 17 7 17 16"></polyline>
+              </svg>
+            </span>
+          </a>
+          <button type="button" class="btn-pill btn-outline" id="qr-copy-handle">
+            Copy handle
+          </button>
+        </div>
+      </div>
+    </div>
+
     <script>
       (function () {
         'use strict';
@@ -3473,8 +4255,23 @@
           githubUsername: 'tanmaydatta-15',
           githubUrl: 'https://github.com/tanmaydatta-15',
           instagramUrl: 'https://www.instagram.com/tanmay.sudo/',
+          instagramHandle: '@tanmay.sudo',
+          instagramQrImage: './assets/instagram-qr.png',
           contactEmail: 'contact@example.com',
           profileImage: './assets/avatar.jpg',
+          about: {
+            heading: 'Quiet software built for everyday use.',
+            paragraphs: [
+              'I am Tanmay — an independent developer focused on offline-first Android apps, native audio and document workflows, and minimal web tools.',
+              'I prefer shipping focused, inspectable open-source software without bloat, trackers, or unnecessary accounts.',
+            ],
+            now: [
+              { label: 'Building', value: 'OneCraft (Media3, Compose, Rust)' },
+              { label: 'Also shipping', value: 'Zerovoice open-source voice typing' },
+              { label: 'Distribution', value: 'GitHub Releases & upcoming F-Droid' },
+              { label: 'Philosophy', value: 'Offline-first, open source, calm UI' },
+            ],
+          },
           fdroidRepoUrl: 'https://tanmaydatta-15.github.io/Tanmay/fdroid/repo',
           fdroidReady: false,
           fdroidStatusNote:
@@ -3933,26 +4730,33 @@
           }
 
           list.forEach(function (repo) {
-            const card = document.createElement('a');
+            const card = document.createElement('article');
             card.className = 'repo-card';
-            card.href = repo.html_url || activeConfig.githubUrl;
-            card.target = '_blank';
-            card.rel = 'noopener noreferrer';
 
             const top = document.createElement('div');
             const nameRow = document.createElement('div');
             nameRow.className = 'repo-name-row';
 
+            const nameLink = document.createElement('a');
+            nameLink.href = repo.html_url || activeConfig.githubUrl;
+            nameLink.target = '_blank';
+            nameLink.rel = 'noopener noreferrer';
+            nameLink.style.minWidth = '0';
+
             const name = document.createElement('h4');
             name.className = 'repo-name';
             name.textContent = repo.name || 'repository';
+            nameLink.appendChild(name);
 
-            const arrow = document.createElement('span');
-            arrow.setAttribute('aria-hidden', 'true');
+            const arrow = document.createElement('a');
+            arrow.href = repo.html_url || activeConfig.githubUrl;
+            arrow.target = '_blank';
+            arrow.rel = 'noopener noreferrer';
+            arrow.setAttribute('aria-label', 'Open ' + (repo.name || 'repository') + ' on GitHub');
             arrow.style.color = 'var(--muted)';
             arrow.textContent = '↗';
 
-            nameRow.appendChild(name);
+            nameRow.appendChild(nameLink);
             nameRow.appendChild(arrow);
 
             const desc = document.createElement('p');
@@ -4022,8 +4826,30 @@
             meta.appendChild(lang);
             meta.appendChild(stats);
 
+            const foot = document.createElement('div');
+            foot.className = 'repo-card-foot';
+
+            const previewBtn = document.createElement('button');
+            previewBtn.type = 'button';
+            previewBtn.className = 'repo-card-action';
+            previewBtn.textContent = 'Preview README →';
+            previewBtn.addEventListener('click', function () {
+              openRepoDrawer(repo);
+            });
+
+            const extLink = document.createElement('a');
+            extLink.className = 'repo-card-ext';
+            extLink.href = repo.html_url || activeConfig.githubUrl;
+            extLink.target = '_blank';
+            extLink.rel = 'noopener noreferrer';
+            extLink.textContent = 'GitHub ↗';
+
+            foot.appendChild(previewBtn);
+            foot.appendChild(extLink);
+
             card.appendChild(top);
             card.appendChild(meta);
+            card.appendChild(foot);
             reposGrid.appendChild(card);
           });
         }
@@ -4038,9 +4864,18 @@
           statsWrap.className = 'repos-summary-stats';
 
           const totalRepos = visibleRepos.length;
+          const totalStars = visibleRepos.reduce(function (sum, repo) {
+            return sum + (Number(repo.stargazers_count) || 0);
+          }, 0);
           const totalForks = visibleRepos.reduce(function (sum, repo) {
             return sum + (Number(repo.forks_count) || 0);
           }, 0);
+          const latestUpdatedIso = visibleRepos.reduce(function (latest, repo) {
+            if (!repo.updated_at) return latest;
+            if (!latest) return repo.updated_at;
+            return new Date(repo.updated_at) > new Date(latest) ? repo.updated_at : latest;
+          }, '');
+          const latestUpdatedLabel = formatUpdated(latestUpdatedIso);
 
           const repoCountEl = document.createElement('span');
           repoCountEl.className = 'repos-stat';
@@ -4051,9 +4886,24 @@
             document.createTextNode(totalRepos === 1 ? ' repository' : ' repositories')
           );
 
-          const divider = document.createElement('span');
-          divider.className = 'repos-summary-divider';
-          divider.setAttribute('aria-hidden', 'true');
+          const makeDivider = function () {
+            const d = document.createElement('span');
+            d.className = 'repos-summary-divider';
+            d.setAttribute('aria-hidden', 'true');
+            return d;
+          };
+
+          const starStatEl = document.createElement('span');
+          starStatEl.className = 'repos-stat';
+          const starGlyph = document.createElement('span');
+          starGlyph.setAttribute('aria-hidden', 'true');
+          starGlyph.style.color = 'var(--muted)';
+          starGlyph.textContent = '★';
+          const starStrong = document.createElement('strong');
+          starStrong.textContent = String(totalStars);
+          starStatEl.appendChild(starGlyph);
+          starStatEl.appendChild(starStrong);
+          starStatEl.appendChild(document.createTextNode(totalStars === 1 ? ' star' : ' stars'));
 
           const forkStatEl = document.createElement('span');
           forkStatEl.className = 'repos-stat';
@@ -4080,8 +4930,21 @@
           forkStatEl.appendChild(document.createTextNode(totalForks === 1 ? ' fork' : ' forks'));
 
           statsWrap.appendChild(repoCountEl);
-          statsWrap.appendChild(divider);
+          statsWrap.appendChild(makeDivider());
+          statsWrap.appendChild(starStatEl);
+          statsWrap.appendChild(makeDivider());
           statsWrap.appendChild(forkStatEl);
+
+          if (latestUpdatedLabel) {
+            statsWrap.appendChild(makeDivider());
+            const updEl = document.createElement('span');
+            updEl.className = 'repos-stat';
+            updEl.appendChild(document.createTextNode('Updated '));
+            const updStrong = document.createElement('strong');
+            updStrong.textContent = latestUpdatedLabel;
+            updEl.appendChild(updStrong);
+            statsWrap.appendChild(updEl);
+          }
 
           const langCounts = {};
           sourceRepos.forEach(function (repo) {
@@ -4136,25 +4999,43 @@
           if (sortedLangs.length) reposSummary.appendChild(langsWrap);
         }
 
+        const reposSort = document.getElementById('repos-sort');
+
+        function sortRepoList(list) {
+          const mode = reposSort ? reposSort.value : 'updated';
+          const copy = list.slice();
+          copy.sort(function (a, b) {
+            if (mode === 'stars') {
+              return (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0);
+            }
+            if (mode === 'forks') {
+              return (Number(b.forks_count) || 0) - (Number(a.forks_count) || 0);
+            }
+            return new Date(b.updated_at || 0).getTime() - new Date(a.updated_at || 0).getTime();
+          });
+          return copy;
+        }
+
         function applyRepoFilter() {
           const query = reposSearch ? reposSearch.value : '';
           const q = query.trim().toLowerCase();
-          if (!q) {
-            renderReposSummary(allRepos, allRepos, '');
-            renderRepos(allRepos, '');
-            return;
-          }
-          const filtered = allRepos.filter(function (repo) {
-            const name = (repo.name || '').toLowerCase();
-            const lang = (repo.language || '').toLowerCase();
-            return name.includes(q) || lang.includes(q);
-          });
-          renderReposSummary(filtered, allRepos, query);
-          renderRepos(filtered, query);
+          const filtered = q
+            ? allRepos.filter(function (repo) {
+                const name = (repo.name || '').toLowerCase();
+                const lang = (repo.language || '').toLowerCase();
+                return name.includes(q) || lang.includes(q);
+              })
+            : allRepos;
+          const sorted = sortRepoList(filtered);
+          renderReposSummary(sorted, allRepos, q ? query : '');
+          renderRepos(sorted, q ? query : '');
         }
 
         if (reposSearch) {
           reposSearch.addEventListener('input', applyRepoFilter);
+        }
+        if (reposSort) {
+          reposSort.addEventListener('change', applyRepoFilter);
         }
 
         function loadRepos(username, includeForks) {
@@ -4176,6 +5057,381 @@
               }
             })
             .catch(function () {});
+        }
+
+        /* ----------------------------------------
+           Live GitHub Release Badges & APK Links
+        ---------------------------------------- */
+        const releaseCache = {};
+
+        function loadLatestRelease(fullName, badgeId, btnId) {
+          if (!fullName || releaseCache[fullName] === 'loading') return;
+          const badge = document.getElementById(badgeId);
+          const btn = document.getElementById(btnId);
+          if (!badge && !btn) return;
+          releaseCache[fullName] = 'loading';
+
+          fetch('https://api.github.com/repos/' + fullName + '/releases/latest', {
+            headers: { Accept: 'application/vnd.github+json' },
+          })
+            .then(function (r) {
+              return r.ok ? r.json() : null;
+            })
+            .then(function (rel) {
+              if (!rel || !rel.tag_name) {
+                releaseCache[fullName] = null;
+                return;
+              }
+              const assets = Array.isArray(rel.assets) ? rel.assets : [];
+              const apkAsset = assets.find(function (a) {
+                return a && typeof a.name === 'string' && a.name.toLowerCase().endsWith('.apk');
+              });
+              const downloadUrl =
+                apkAsset && apkAsset.browser_download_url
+                  ? apkAsset.browser_download_url
+                  : rel.html_url;
+              releaseCache[fullName] = {
+                tag: rel.tag_name,
+                url: downloadUrl,
+                isApk: Boolean(apkAsset),
+              };
+              if (badge) {
+                badge.textContent = rel.tag_name;
+                badge.hidden = false;
+              }
+              if (btn && downloadUrl && /^https?:\/\//i.test(downloadUrl)) {
+                btn.href = downloadUrl;
+                btn.textContent = apkAsset ? 'Download APK (' + rel.tag_name + ')' : 'Latest Release';
+                btn.hidden = false;
+              }
+            })
+            .catch(function () {
+              releaseCache[fullName] = null;
+            });
+        }
+
+        /* ----------------------------------------
+           Safe Markdown Renderer & README Drawer
+        ---------------------------------------- */
+        const drawerWrap = document.getElementById('repo-drawer-wrap');
+        const drawerBackdrop = document.getElementById('repo-drawer-backdrop');
+        const drawerClose = document.getElementById('repo-drawer-close');
+        const drawerTitle = document.getElementById('repo-drawer-title');
+        const drawerDesc = document.getElementById('repo-drawer-desc');
+        const drawerStats = document.getElementById('repo-drawer-stats');
+        const drawerGithub = document.getElementById('repo-drawer-github');
+        const drawerRelease = document.getElementById('repo-drawer-release');
+        const drawerBody = document.getElementById('repo-drawer-body');
+        const drawerEyebrow = document.getElementById('repo-drawer-eyebrow');
+        let drawerLastFocused = null;
+        const readmeCache = {};
+
+        function appendInlineMarkdown(parent, text) {
+          const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\((https?:\/\/[^\s)]+)\))/g;
+          let last = 0;
+          let match;
+          while ((match = pattern.exec(text)) !== null) {
+            if (match.index > last) {
+              parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+            }
+            const token = match[0];
+            if (token.startsWith('`')) {
+              const code = document.createElement('code');
+              code.textContent = token.slice(1, -1);
+              parent.appendChild(code);
+            } else if (token.startsWith('**')) {
+              const strong = document.createElement('strong');
+              strong.textContent = token.slice(2, -2);
+              parent.appendChild(strong);
+            } else if (token.startsWith('[')) {
+              const splitIdx = token.indexOf('](');
+              const label = token.slice(1, splitIdx);
+              const url = token.slice(splitIdx + 2, -1);
+              if (/^https?:\/\//i.test(url)) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.textContent = label;
+                parent.appendChild(a);
+              } else {
+                parent.appendChild(document.createTextNode(label));
+              }
+            }
+            last = match.index + token.length;
+          }
+          if (last < text.length) {
+            parent.appendChild(document.createTextNode(text.slice(last)));
+          }
+        }
+
+        function renderMarkdownSafe(mdText) {
+          const container = document.createElement('div');
+          container.className = 'readme-body';
+          const lines = String(mdText || '').replace(/\r\n/g, '\n').split('\n');
+          let inCode = false;
+          let codeLines = [];
+          let activeList = null;
+
+          function flushList() {
+            if (activeList) {
+              container.appendChild(activeList);
+              activeList = null;
+            }
+          }
+
+          lines.forEach(function (rawLine) {
+            const trimmed = rawLine.trim();
+            if (trimmed.startsWith('```')) {
+              flushList();
+              if (inCode) {
+                const pre = document.createElement('pre');
+                const code = document.createElement('code');
+                code.textContent = codeLines.join('\n');
+                pre.appendChild(code);
+                container.appendChild(pre);
+                inCode = false;
+                codeLines = [];
+              } else {
+                inCode = true;
+              }
+              return;
+            }
+            if (inCode) {
+              codeLines.push(rawLine);
+              return;
+            }
+            if (!trimmed) {
+              flushList();
+              return;
+            }
+            // Strip pure raw HTML badge/image lines so README stays clean
+            if (/^<[^>]+>/.test(trimmed) && trimmed.endsWith('>')) {
+              flushList();
+              return;
+            }
+            if (/^---+$/.test(trimmed)) {
+              flushList();
+              container.appendChild(document.createElement('hr'));
+              return;
+            }
+            const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+            if (hMatch) {
+              flushList();
+              const level = Math.min(4, hMatch[1].length);
+              const h = document.createElement('h' + level);
+              appendInlineMarkdown(h, hMatch[2]);
+              container.appendChild(h);
+              return;
+            }
+            const bqMatch = trimmed.match(/^>\s?(.*)$/);
+            if (bqMatch) {
+              flushList();
+              const bq = document.createElement('blockquote');
+              appendInlineMarkdown(bq, bqMatch[1]);
+              container.appendChild(bq);
+              return;
+            }
+            const liMatch = trimmed.match(/^[-*+]\s+(.+)$/);
+            if (liMatch) {
+              if (!activeList) activeList = document.createElement('ul');
+              const li = document.createElement('li');
+              appendInlineMarkdown(li, liMatch[1]);
+              activeList.appendChild(li);
+              return;
+            }
+            flushList();
+            const p = document.createElement('p');
+            appendInlineMarkdown(p, trimmed);
+            container.appendChild(p);
+          });
+
+          flushList();
+          if (inCode && codeLines.length) {
+            const pre = document.createElement('pre');
+            const code = document.createElement('code');
+            code.textContent = codeLines.join('\n');
+            pre.appendChild(code);
+            container.appendChild(pre);
+          }
+          return container;
+        }
+
+        function openRepoDrawer(repo) {
+          if (!drawerWrap || !repo) return;
+          const username = activeConfig.githubUsername || 'tanmaydatta-15';
+          const fullName = repo.full_name || username + '/' + (repo.name || '');
+          const htmlUrl = repo.html_url || 'https://github.com/' + fullName;
+
+          drawerLastFocused = document.activeElement;
+          if (drawerEyebrow) drawerEyebrow.textContent = fullName;
+          if (drawerTitle) drawerTitle.textContent = repo.name || fullName;
+          if (drawerDesc) drawerDesc.textContent = repo.description || 'Open-source repository on GitHub.';
+          if (drawerGithub) drawerGithub.href = htmlUrl;
+
+          if (drawerStats) {
+            drawerStats.replaceChildren();
+            const chips = [];
+            if (repo.language) chips.push(repo.language);
+            chips.push('★ ' + (Number(repo.stargazers_count) || 0) + ' stars');
+            chips.push((Number(repo.forks_count) || 0) + ' forks');
+            if (repo.license && repo.license.spdx_id) chips.push(repo.license.spdx_id);
+            const upd = formatUpdated(repo.updated_at);
+            if (upd) chips.push('Updated ' + upd);
+            chips.forEach(function (txt) {
+              const span = document.createElement('span');
+              span.className = 'chip';
+              span.textContent = txt;
+              drawerStats.appendChild(span);
+            });
+          }
+
+          if (drawerRelease) {
+            const cachedRel = releaseCache[fullName];
+            if (cachedRel && cachedRel.url && /^https?:\/\//i.test(cachedRel.url)) {
+              drawerRelease.href = cachedRel.url;
+              drawerRelease.textContent = cachedRel.isApk
+                ? 'Download APK (' + cachedRel.tag + ')'
+                : 'Release ' + cachedRel.tag;
+              drawerRelease.hidden = false;
+            } else {
+              drawerRelease.hidden = true;
+            }
+          }
+
+          drawerWrap.classList.add('is-open');
+          drawerWrap.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          if (drawerClose) drawerClose.focus();
+
+          if (!drawerBody) return;
+          if (readmeCache[fullName]) {
+            drawerBody.replaceChildren(renderMarkdownSafe(readmeCache[fullName]));
+            return;
+          }
+
+          const loading = document.createElement('p');
+          loading.className = 'readme-status';
+          loading.textContent = 'Loading README from GitHub…';
+          drawerBody.replaceChildren(loading);
+
+          fetch('https://api.github.com/repos/' + fullName + '/readme', {
+            headers: { Accept: 'application/vnd.github.raw+json' },
+          })
+            .then(function (r) {
+              return r.ok ? r.text() : null;
+            })
+            .then(function (md) {
+              if (!drawerWrap.classList.contains('is-open')) return;
+              if (!md) {
+                const msg = document.createElement('p');
+                msg.className = 'readme-status';
+                msg.textContent =
+                  'Could not load the README preview right now (GitHub rate limit or no README found). Use "Open on GitHub" above to view the repository directly.';
+                drawerBody.replaceChildren(msg);
+                return;
+              }
+              readmeCache[fullName] = md;
+              drawerBody.replaceChildren(renderMarkdownSafe(md));
+            })
+            .catch(function () {
+              if (!drawerWrap.classList.contains('is-open')) return;
+              const msg = document.createElement('p');
+              msg.className = 'readme-status';
+              msg.textContent = 'README preview is unavailable offline. Use "Open on GitHub" above.';
+              drawerBody.replaceChildren(msg);
+            });
+        }
+
+        function closeRepoDrawer() {
+          if (!drawerWrap) return;
+          drawerWrap.classList.remove('is-open');
+          drawerWrap.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          if (drawerLastFocused && typeof drawerLastFocused.focus === 'function') {
+            drawerLastFocused.focus();
+            drawerLastFocused = null;
+          }
+        }
+
+        if (drawerClose) drawerClose.addEventListener('click', closeRepoDrawer);
+        if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeRepoDrawer);
+
+        document.querySelectorAll('[data-readme-repo]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const fullName = btn.getAttribute('data-readme-repo') || '';
+            const shortName = fullName.split('/')[1] || fullName;
+            const match = allRepos.find(function (r) {
+              return (r.full_name || '').toLowerCase() === fullName.toLowerCase() ||
+                (r.name || '').toLowerCase() === shortName.toLowerCase();
+            });
+            openRepoDrawer(
+              match || {
+                full_name: fullName,
+                name: shortName,
+                html_url: 'https://github.com/' + fullName,
+                description: '',
+              }
+            );
+          });
+        });
+
+        /* ----------------------------------------
+           Instagram QR Card Modal
+        ---------------------------------------- */
+        const qrModal = document.getElementById('qr-modal');
+        const openQrBtn = document.getElementById('open-qr-btn');
+        const closeQrBtn = document.getElementById('qr-modal-close');
+        const qrCopyBtn = document.getElementById('qr-copy-handle');
+        let qrLastFocused = null;
+
+        function openQrModal() {
+          if (!qrModal) return;
+          qrLastFocused = document.activeElement;
+          qrModal.classList.add('is-open');
+          qrModal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          if (closeQrBtn) closeQrBtn.focus();
+        }
+
+        function closeQrModal() {
+          if (!qrModal) return;
+          qrModal.classList.remove('is-open');
+          qrModal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          if (qrLastFocused && typeof qrLastFocused.focus === 'function') {
+            qrLastFocused.focus();
+            qrLastFocused = null;
+          }
+        }
+
+        if (openQrBtn) openQrBtn.addEventListener('click', openQrModal);
+        if (closeQrBtn) closeQrBtn.addEventListener('click', closeQrModal);
+        if (qrModal) {
+          qrModal.addEventListener('click', function (ev) {
+            if (ev.target === qrModal) closeQrModal();
+          });
+        }
+
+        /* ----------------------------------------
+           Scroll-Reveal Story Progression
+        ---------------------------------------- */
+        const revealEls = Array.from(document.querySelectorAll('.reveal'));
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        } else if (revealEls.length) {
+          const revealObserver = new IntersectionObserver(
+            function (entries, obs) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+          );
+          revealEls.forEach(function (el) { revealObserver.observe(el); });
         }
 
         /* ----------------------------------------
@@ -4318,6 +5574,8 @@
 
         document.addEventListener('keydown', function (ev) {
           if (ev.key === 'Escape') {
+            if (qrModal && qrModal.classList.contains('is-open')) closeQrModal();
+            if (drawerWrap && drawerWrap.classList.contains('is-open')) closeRepoDrawer();
             if (lightbox && lightbox.classList.contains('is-open')) closeLightbox();
             if (mobileMenu && mobileMenu.classList.contains('is-open')) setMenuOpen(false);
           } else if (lightbox && lightbox.classList.contains('is-open')) {
@@ -4352,15 +5610,77 @@
           const footerGh = document.getElementById('footer-github-link');
           if (footerGh) footerGh.href = profileUrl;
 
+          const rawIg = typeof activeConfig.instagramUrl === 'string' ? activeConfig.instagramUrl.trim() : '';
+          const validIg = Boolean(rawIg && /^https?:\/\//i.test(rawIg));
+          const igHandle = activeConfig.instagramHandle || '@tanmay.sudo';
+
+          const heroIg = document.getElementById('hero-instagram-link');
+          const heroIgLabel = document.getElementById('hero-instagram-label');
+          if (heroIg) {
+            if (validIg) {
+              heroIg.href = rawIg;
+              heroIg.hidden = false;
+              if (heroIgLabel) heroIgLabel.textContent = igHandle;
+            } else {
+              heroIg.hidden = true;
+            }
+          }
+
           const footerIg = document.getElementById('footer-instagram-link');
           if (footerIg) {
-            const rawIg = typeof activeConfig.instagramUrl === 'string' ? activeConfig.instagramUrl.trim() : '';
-            if (rawIg && /^https?:\/\//i.test(rawIg)) {
+            if (validIg) {
               footerIg.href = rawIg;
               footerIg.hidden = false;
             } else {
               footerIg.hidden = true;
             }
+          }
+
+          const qrImg = document.getElementById('qr-modal-img');
+          const qrHandleEl = document.getElementById('qr-modal-handle');
+          const qrOpenEl = document.getElementById('qr-modal-open');
+          if (qrImg && activeConfig.instagramQrImage) {
+            qrImg.src = activeConfig.instagramQrImage;
+            qrImg.alt = 'Scannable Instagram QR code for ' + igHandle;
+          }
+          if (qrHandleEl) qrHandleEl.textContent = igHandle;
+          if (qrOpenEl && validIg) qrOpenEl.href = rawIg;
+          if (qrCopyBtn) {
+            qrCopyBtn.onclick = function () {
+              copyText(igHandle, qrCopyBtn, null, 'Copy handle');
+            };
+          }
+          if (openQrBtn) {
+            openQrBtn.hidden = !activeConfig.instagramQrImage;
+          }
+
+          // Render editable About / Now section from site-config.json
+          const aboutCfg = activeConfig.about || DEFAULT_CONFIG.about;
+          const aboutHeading = document.getElementById('about-heading');
+          const aboutParas = document.getElementById('about-paragraphs');
+          const aboutNowList = document.getElementById('about-now-list');
+          if (aboutHeading && aboutCfg.heading) aboutHeading.textContent = aboutCfg.heading;
+          if (aboutParas && Array.isArray(aboutCfg.paragraphs)) {
+            aboutParas.replaceChildren();
+            aboutCfg.paragraphs.forEach(function (txt) {
+              const p = document.createElement('p');
+              p.textContent = txt;
+              aboutParas.appendChild(p);
+            });
+          }
+          if (aboutNowList && Array.isArray(aboutCfg.now)) {
+            aboutNowList.replaceChildren();
+            aboutCfg.now.forEach(function (row) {
+              const wrap = document.createElement('div');
+              wrap.className = 'about-now-row';
+              const dt = document.createElement('dt');
+              dt.textContent = row.label || '';
+              const dd = document.createElement('dd');
+              dd.textContent = row.value || '';
+              wrap.appendChild(dt);
+              wrap.appendChild(dd);
+              aboutNowList.appendChild(wrap);
+            });
           }
 
           const allReposLink = document.getElementById('repos-all-link');
@@ -4400,6 +5720,8 @@
           );
 
           loadRepos(username, activeConfig.includeForks === true);
+          loadLatestRelease(username + '/OneCraft-', 'release-badge-onecraft', 'release-btn-onecraft');
+          loadLatestRelease(username + '/Zerovoice', 'release-badge-zerovoice', 'release-btn-zerovoice');
         }
 
         applyConfig(DEFAULT_CONFIG);
