@@ -340,6 +340,13 @@
         color: var(--muted);
       }
 
+      #local-time-value {
+        display: inline-block;
+        min-width: 10.6ch;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
       .theme-toggle {
         width: 34px;
         height: 34px;
@@ -1534,6 +1541,111 @@
 
       .repos-clear-btn:hover {
         border-color: var(--accent);
+      }
+
+      .repos-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 20px;
+        flex-wrap: wrap;
+        padding: 14px 18px;
+        margin-bottom: 18px;
+        border-radius: 1.15rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out);
+      }
+
+      .repos-summary-stats {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 0.86rem;
+        color: var(--fg-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .repos-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+      }
+
+      .repos-stat strong {
+        color: var(--fg);
+        font-weight: 600;
+      }
+
+      .repos-stat svg {
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .repos-summary-divider {
+        width: 1px;
+        height: 14px;
+        background: var(--line);
+      }
+
+      .repos-summary-langs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .repos-lang-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 30px;
+        padding: 0 11px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--fg-secondary);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+      }
+
+      .repos-lang-badge:hover {
+        border-color: var(--accent);
+        color: var(--fg);
+      }
+
+      .repos-lang-badge.is-active {
+        background: var(--pill-solid-bg);
+        border-color: var(--pill-solid-bg);
+        color: var(--pill-solid-fg);
+      }
+
+      .repos-lang-badge.is-active .repos-lang-count {
+        color: inherit;
+        opacity: 0.78;
+      }
+
+      .repos-lang-count {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .repo-stats {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      .repo-stat-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
       }
 
       .repos-grid {
@@ -3009,6 +3121,7 @@
                 </a>
               </div>
             </div>
+            <div class="repos-summary" id="repos-summary" aria-label="Repository summary"></div>
             <div class="repos-grid" id="repos-grid" aria-live="polite"></div>
           </div>
         </div>
@@ -3400,6 +3513,7 @@
             html_url: 'https://github.com/tanmaydatta-15/OneCraft-',
             language: 'Kotlin',
             stargazers_count: 3,
+            forks_count: 0,
             updated_at: '2026-12-26T13:36:48Z',
           },
           {
@@ -3408,6 +3522,7 @@
             html_url: 'https://github.com/tanmaydatta-15/Zerovoice',
             language: 'Kotlin',
             stargazers_count: 0,
+            forks_count: 0,
             updated_at: '2026-12-01T05:39:43Z',
           },
           {
@@ -3416,6 +3531,7 @@
             html_url: 'https://github.com/tanmaydatta-15/Tanmay',
             language: 'HTML',
             stargazers_count: 0,
+            forks_count: 0,
             updated_at: '2026-12-27T05:58:43Z',
           },
         ];
@@ -3474,20 +3590,21 @@
         ---------------------------------------- */
         const timeEl = document.getElementById('local-time-value');
         const mobileTimeEl = document.getElementById('mobile-time-value');
-        const timeFmt = new Intl.DateTimeFormat(undefined, {
-          hour: '2-digit',
+        const timeOptions = {
+          hour: 'numeric',
           minute: '2-digit',
-          hour12: false,
-        });
+          second: '2-digit',
+          hour12: true,
+        };
 
         function updateClock() {
-          const formatted = timeFmt.format(new Date());
+          const formatted = new Date().toLocaleTimeString('en-US', timeOptions);
           if (timeEl) timeEl.textContent = formatted;
           if (mobileTimeEl) mobileTimeEl.textContent = 'Local time ' + formatted;
         }
 
         updateClock();
-        window.setInterval(updateClock, 15000);
+        window.setInterval(updateClock, 1000);
 
         /* ----------------------------------------
            Mobile Overlay Menu
@@ -3859,9 +3976,48 @@
             lang.appendChild(langText);
 
             const stats = document.createElement('span');
+            stats.className = 'repo-stats';
+
             const starCount = Number(repo.stargazers_count) || 0;
+            const forkCount = Number(repo.forks_count) || 0;
             const dateStr = formatUpdated(repo.updated_at);
-            stats.textContent = '★ ' + starCount + (dateStr ? ' · ' + dateStr : '');
+
+            const starItem = document.createElement('span');
+            starItem.className = 'repo-stat-item';
+            starItem.setAttribute('aria-label', starCount + (starCount === 1 ? ' star' : ' stars'));
+            starItem.textContent = '★ ' + starCount;
+
+            const forkItem = document.createElement('span');
+            forkItem.className = 'repo-stat-item';
+            forkItem.setAttribute('aria-label', forkCount + (forkCount === 1 ? ' fork' : ' forks'));
+            const forkSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            forkSvg.setAttribute('width', '12');
+            forkSvg.setAttribute('height', '12');
+            forkSvg.setAttribute('viewBox', '0 0 24 24');
+            forkSvg.setAttribute('fill', 'none');
+            forkSvg.setAttribute('stroke', 'currentColor');
+            forkSvg.setAttribute('stroke-width', '2');
+            forkSvg.setAttribute('stroke-linecap', 'round');
+            forkSvg.setAttribute('stroke-linejoin', 'round');
+            forkSvg.setAttribute('aria-hidden', 'true');
+            forkSvg.innerHTML =
+              '<circle cx="12" cy="18" r="3"></circle>' +
+              '<circle cx="6" cy="6" r="3"></circle>' +
+              '<circle cx="18" cy="6" r="3"></circle>' +
+              '<path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path>' +
+              '<path d="M12 12v3"></path>';
+            const forkVal = document.createElement('span');
+            forkVal.textContent = String(forkCount);
+            forkItem.appendChild(forkSvg);
+            forkItem.appendChild(forkVal);
+
+            stats.appendChild(starItem);
+            stats.appendChild(forkItem);
+            if (dateStr) {
+              const dateEl = document.createElement('span');
+              dateEl.textContent = '· ' + dateStr;
+              stats.appendChild(dateEl);
+            }
 
             meta.appendChild(lang);
             meta.appendChild(stats);
@@ -3872,10 +4028,119 @@
           });
         }
 
+        const reposSummary = document.getElementById('repos-summary');
+
+        function renderReposSummary(visibleRepos, sourceRepos, activeQuery) {
+          if (!reposSummary) return;
+          reposSummary.replaceChildren();
+
+          const statsWrap = document.createElement('div');
+          statsWrap.className = 'repos-summary-stats';
+
+          const totalRepos = visibleRepos.length;
+          const totalForks = visibleRepos.reduce(function (sum, repo) {
+            return sum + (Number(repo.forks_count) || 0);
+          }, 0);
+
+          const repoCountEl = document.createElement('span');
+          repoCountEl.className = 'repos-stat';
+          const repoStrong = document.createElement('strong');
+          repoStrong.textContent = String(totalRepos);
+          repoCountEl.appendChild(repoStrong);
+          repoCountEl.appendChild(
+            document.createTextNode(totalRepos === 1 ? ' repository' : ' repositories')
+          );
+
+          const divider = document.createElement('span');
+          divider.className = 'repos-summary-divider';
+          divider.setAttribute('aria-hidden', 'true');
+
+          const forkStatEl = document.createElement('span');
+          forkStatEl.className = 'repos-stat';
+          const forkIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          forkIcon.setAttribute('width', '14');
+          forkIcon.setAttribute('height', '14');
+          forkIcon.setAttribute('viewBox', '0 0 24 24');
+          forkIcon.setAttribute('fill', 'none');
+          forkIcon.setAttribute('stroke', 'currentColor');
+          forkIcon.setAttribute('stroke-width', '2');
+          forkIcon.setAttribute('stroke-linecap', 'round');
+          forkIcon.setAttribute('stroke-linejoin', 'round');
+          forkIcon.setAttribute('aria-hidden', 'true');
+          forkIcon.innerHTML =
+            '<circle cx="12" cy="18" r="3"></circle>' +
+            '<circle cx="6" cy="6" r="3"></circle>' +
+            '<circle cx="18" cy="6" r="3"></circle>' +
+            '<path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path>' +
+            '<path d="M12 12v3"></path>';
+          const forkStrong = document.createElement('strong');
+          forkStrong.textContent = String(totalForks);
+          forkStatEl.appendChild(forkIcon);
+          forkStatEl.appendChild(forkStrong);
+          forkStatEl.appendChild(document.createTextNode(totalForks === 1 ? ' fork' : ' forks'));
+
+          statsWrap.appendChild(repoCountEl);
+          statsWrap.appendChild(divider);
+          statsWrap.appendChild(forkStatEl);
+
+          const langCounts = {};
+          sourceRepos.forEach(function (repo) {
+            const langName = repo.language || 'Other';
+            langCounts[langName] = (langCounts[langName] || 0) + 1;
+          });
+
+          const sortedLangs = Object.keys(langCounts).sort(function (a, b) {
+            const diff = langCounts[b] - langCounts[a];
+            return diff !== 0 ? diff : a.localeCompare(b);
+          });
+
+          const langsWrap = document.createElement('div');
+          langsWrap.className = 'repos-summary-langs';
+          langsWrap.setAttribute('aria-label', 'Primary languages');
+
+          const normalizedQuery = (activeQuery || '').trim().toLowerCase();
+
+          sortedLangs.forEach(function (langName) {
+            const isSelected = normalizedQuery && normalizedQuery === langName.toLowerCase();
+            const badge = document.createElement('button');
+            badge.type = 'button';
+            badge.className = 'repos-lang-badge' + (isSelected ? ' is-active' : '');
+            badge.setAttribute('aria-pressed', String(Boolean(isSelected)));
+            badge.title = isSelected ? 'Clear ' + langName + ' filter' : 'Filter by ' + langName;
+
+            const dot = document.createElement('span');
+            dot.className = 'repo-lang-dot';
+            dot.style.background = LANG_COLORS[langName] || 'var(--accent)';
+
+            const label = document.createElement('span');
+            label.textContent = langName;
+
+            const count = document.createElement('span');
+            count.className = 'repos-lang-count';
+            count.textContent = String(langCounts[langName]);
+
+            badge.appendChild(dot);
+            badge.appendChild(label);
+            badge.appendChild(count);
+
+            badge.addEventListener('click', function () {
+              if (!reposSearch) return;
+              reposSearch.value = isSelected ? '' : langName;
+              applyRepoFilter();
+            });
+
+            langsWrap.appendChild(badge);
+          });
+
+          reposSummary.appendChild(statsWrap);
+          if (sortedLangs.length) reposSummary.appendChild(langsWrap);
+        }
+
         function applyRepoFilter() {
           const query = reposSearch ? reposSearch.value : '';
           const q = query.trim().toLowerCase();
           if (!q) {
+            renderReposSummary(allRepos, allRepos, '');
             renderRepos(allRepos, '');
             return;
           }
@@ -3884,6 +4149,7 @@
             const lang = (repo.language || '').toLowerCase();
             return name.includes(q) || lang.includes(q);
           });
+          renderReposSummary(filtered, allRepos, query);
           renderRepos(filtered, query);
         }
 
